@@ -1,0 +1,350 @@
+/* --- GENEL AYARLAR --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f4;
+    line-height: 1.6;
+    
+    /* footerı aşşağıya it*/
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* sayfa boyu ekran boyu kadar olsun  */
+}
+
+/* header ve menü (11-12.sınıf) */
+header {
+    background-color: #333;
+    color: #fff;
+    border-bottom: 3px solid #0056b3;
+    min-height: 70px;
+    
+    /* 11-12. sınıf seçenekleri gözükmüyordu en üste çıkardım  */
+    position: relative; 
+    z-index: 9999; /* En üste çıkart */
+}
+
+/* Header içindeki kutu */
+header .container {
+    background: transparent !important; /* arka planı şeffaf yap  */
+    box-shadow: none;
+    margin-top: 0;
+    padding: 0 20px;
+    width: 80%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 70px;
+    overflow: visible !important; /* taşmaya izin ver ki menü gözüksün  */
+}
+
+header #branding h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #fff;
+}
+
+header nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+}
+
+header nav ul li {
+    position: relative; /* Alt menü buna göre hizalanacak */
+    padding: 0 15px;
+}
+
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    display: block;
+    padding: 20px 0; /* Tıklama alanı genişletildi */
+}
+
+header nav ul li a:hover {
+    color: #0056b3;
+}
+
+/* --- ALT MENÜ (DROPDOWN) --- */
+ul.dropdown {
+    display: none; /* Gizli başla */
+    position: absolute;
+    top: 100%; /* Tam menünün altına yapış */
+    left: 0;
+    background-color: #444;
+    min-width: 180px;
+    z-index: 10000; /* Header'dan bile yukarıda olsun */
+    border-top: 3px solid #0056b3;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.4);
+}
+
+ul.dropdown li {
+    display: block;
+    width: 100%;
+    border-bottom: 1px solid #555;
+    padding: 0;
+}
+
+ul.dropdown li a {
+    padding: 12px 15px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+ul.dropdown li a:hover {
+    background-color: #555;
+    color: #fff;
+}
+
+/* Hover Efekti: Mouse gelince aç */
+li.dropdown-li:hover ul.dropdown {
+    display: block;
+}
+
+/* --- İÇERİK KUTUSU (CONTAINER) --- */
+.container {
+    width: 80%;
+    margin: auto;
+    padding: 20px;
+    background: white;
+    margin-top: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1; 
+
+    
+    flex: 1; /* boşluğu tamamen kapla */
+}
+
+/* galeri resimleri  */
+.gallery-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.gallery-img {
+    width: 200px; 
+    height: 150px;
+    object-fit: cover; /* resmi sündürme , kırp */
+    cursor: pointer;
+    border-radius: 5px;
+    border: 3px solid #ddd;
+    transition: transform 0.3s;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+    border-color: #0056b3;
+}
+
+/* ders seçenekleri */
+.ders-listesi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.ders-karti {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 30%;
+    padding: 15px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.ders-karti img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+/* büyük ders resmi */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 99999; /* En, en üstte */
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.9); 
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    margin-top: 5%;
+    border-radius: 5px;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* --- FOOTER --- */
+footer {
+    padding: 20px;
+    margin-top: 20px;
+    color: #ffffff;
+    background-color: #333;
+    text-align: center;
+}
+
+/* Mobil Uyumluluk */
+@media (max-width: 768px) {
+    .ders-karti { width: 100%; }
+    header .container { flex-direction: column; }
+    header nav ul { margin-top: 10px; }
+}
+/* tabloyu güzelleştirme */
+.ders-tablosu {
+    width: 100%;
+    border-collapse: separate; /* Yuvarlak köşeler için gerekli */
+    border-spacing: 0;
+    margin-top: 20px;
+    background: #fff;
+    border-radius: 10px; /* köşeleri yuvarla */
+    overflow: hidden; /* taşan köşeleri gizle */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08); /* hafif gölge? */
+}
+
+.ders-tablosu thead tr {
+    background-color: #0056b3;
+    color: #ffffff;
+    text-align: left;
+    font-weight: bold;
+}
+
+.ders-tablosu th, .ders-tablosu td {
+    padding: 15px 20px; /* hücre içini düzenle*/
+}
+
+.ders-tablosu th {
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #004494;
+}
+
+.ders-tablosu tbody tr {
+    border-bottom: 1px solid #dddddd;
+    transition: all 0.2s ease;
+}
+
+.ders-tablosu tbody tr:nth-of-type(even) {
+    background-color: #f8f9fa; /* zebra deseni */
+}
+
+.ders-tablosu tbody tr:last-of-type {
+    border-bottom: 2px solid #0056b3; 
+}
+
+/* üzerine gelince parlama ve zoomlama */
+.ders-tablosu tbody tr:hover {
+    background-color: #e2e6ea;
+    transform: scale(1.01); /* Çok hafif zoom */
+    cursor: default;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* videoyu izleme butonu */
+.youtube-btn {
+    display: inline-flex;
+    align-items: center;
+    background-color: #ff0000;
+    color: white;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 20px; /* silindirik şeklinde buton */
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.3s;
+    box-shadow: 0 2px 5px rgba(255, 0, 0, 0.3);
+}
+
+.youtube-btn:hover {
+    background-color: #cc0000;
+    transform: translateY(-2px); /* Buton havaya kalksın */
+}
+
+/* geri dön butonu */
+.btn-geri {
+    background-color: #6c757d;
+    color: white;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-geri:hover {
+    background-color: #5a6268;
+}
+
+/* --- HERO (KAPAK) RESMİ TASARIMI --- */
+.hero-image-container {
+    position: relative; /* resmin üzerine yazı koymak için gerekli */
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 10px; /* köşeleri yuvarla */
+    overflow: hidden; /* taşan kısımları gizle*/
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* gölge ekle? */
+}
+
+.hero-img {
+    width: 100%;
+    height: 400px; /* yüksekliğini sabitle */
+    object-fit: cover; /* resmi kutuya doldur */
+    display: block;
+    filter: brightness(70%); /* resim parlaklığını yazı okunsun diye kıs */
+    transition: transform 0.5s ease;
+}
+
+/* mouse götürünce resim büyümesi */
+.hero-image-container:hover .hero-img {
+    transform: scale(1.05);
+}
+
+/* ana sayfa sloganı*/
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* ortaya hizala */
+    color: white;
+    font-size: 3em;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px #000000;
+    text-align: center;
+    width: 100%;
+}
+
+/* Mobilde yazı küçülsün */
+@media (max-width: 768px) {
+    .hero-img { height: 250px; }
+    .hero-text { font-size: 1.5em; }
+}
